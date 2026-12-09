@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BonModal } from "./components/BonModal";
 import { CatalogPage } from "./components/CatalogPage";
 import { ConfirmModal } from "./components/ConfirmModal";
-import { ContactPromptModal } from "./components/ContactPromptModal";
 import { DashboardPage } from "./components/DashboardPage";
 import {
   GoogleSheetsImportModal,
@@ -32,8 +31,6 @@ import {
   compareProductNames,
   createTransactionId,
   formatHeaderDate,
-  getOrStartFreeTrialStartedAt,
-  isFreeTrialExpired,
   loadInitialWarungState,
   localDateKey,
   mergeRegisteredUnits,
@@ -50,6 +47,7 @@ const NAV_ITEMS: Array<{ id: PageId; label: string }> = [
   { id: "riwayat", label: "Riwayat" },
   { id: "laporan", label: "Laporan" },
 ];
+
 interface PendingBonTransaction {
   type: TransactionType;
   expenseKind: "" | "stok" | "umum";
@@ -87,7 +85,6 @@ function isEditableKeyboardElement(el: Element | null): boolean {
 }
 
 export default function App() {
-  const [freeTrialStartedAt] = useState(() => getOrStartFreeTrialStartedAt());
   const [initialState] = useState(() => loadInitialWarungState());
   const [products, setProducts] = useState<Product[]>(initialState.products);
   const [transactions, setTransactions] = useState<Transaction[]>(initialState.transactions);
@@ -102,7 +99,6 @@ export default function App() {
   const [toastVisible, setToastVisible] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
 
-  const [contactPromptOpen, setContactPromptOpen] = useState(false);
   const [productModalOpen, setProductModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [sheetsModalOpen, setSheetsModalOpen] = useState(false);
@@ -123,12 +119,6 @@ export default function App() {
       setToastVisible(false);
     }, 2800);
   }, []);
-
-  const showContactPromptIfTrialExpired = () => {
-    if (isFreeTrialExpired(freeTrialStartedAt)) {
-      setContactPromptOpen(true);
-    }
-  };
 
   useEffect(() => {
     document.body.classList.toggle("dashboard-page", activePage === "dashboard");
@@ -474,7 +464,6 @@ export default function App() {
   };
 
   const handleSaveTransaction = (payload: PendingBonTransaction) => {
-    showContactPromptIfTrialExpired();
     if (payload.shortage > 0) {
       setPendingBonTx(payload);
       return;
@@ -846,10 +835,7 @@ export default function App() {
               customUnits={customUnits}
               onRegisterUnits={registerUnits}
               onSaveTransaction={handleSaveTransaction}
-              onPrintReceipt={(receipt) => {
-                showContactPromptIfTrialExpired();
-                setReceiptPreview(receipt);
-              }}
+              onPrintReceipt={(receipt) => setReceiptPreview(receipt)}
               onRequestConfirmDiscard={(onConfirm) =>
                 setConfirmState({
                   title: "Batalkan rincian?",
@@ -889,10 +875,7 @@ export default function App() {
               headerDate={headerDate}
               todayKey={todayKey}
               transactions={transactions}
-              onPrintReport={(report) => {
-                showContactPromptIfTrialExpired();
-                setReportPreview(report);
-              }}
+              onPrintReport={(report) => setReportPreview(report)}
             />
           </div>
         </main>
@@ -964,11 +947,6 @@ export default function App() {
       <ConfirmModal
         confirmState={confirmState}
         onCancel={() => setConfirmState(null)}
-      />
-
-      <ContactPromptModal
-        open={contactPromptOpen}
-        onClose={() => setContactPromptOpen(false)}
       />
 
       <div

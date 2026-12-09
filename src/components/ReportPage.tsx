@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import logoUrl from "../assets/aistudio/logo_c1b523d5.jpg";
 import type { ReportData, ReportDetailRow, Transaction } from "../types";
 import {
   formatDate,
@@ -286,7 +285,7 @@ export function ReportPage({
         <div className="report-print-brand">
           <img
             id="reportPdfLogo"
-            src={logoUrl}
+            src="/assets/aistudio/logo_c1b523d5.jpg"
             alt="Logo PD Bangkit Jaya"
           />
           <div>

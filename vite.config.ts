@@ -6,10 +6,7 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
-  const base = process.env.GITHUB_ACTIONS === 'true' ? '/toko/' : '/';
-
   return {
-    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -24,7 +21,7 @@ export default defineConfig(() => {
           'assets/aistudio/logo_c1b523d5.jpg',
         ],
         manifest: {
-          id: base,
+          id: '/',
           name: 'Bangkit Jaya — Catatan Warung',
           short_name: 'Bangkit Jaya',
           description:
@@ -32,23 +29,23 @@ export default defineConfig(() => {
           theme_color: '#073399',
           background_color: '#eef2f9',
           display: 'standalone',
-          start_url: base,
-          scope: base,
+          start_url: '/',
+          scope: '/',
           icons: [
             {
-              src: `${base}pwa-192x192.png`,
+              src: '/pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: `${base}pwa-512x512.png`,
+              src: '/pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: `${base}pwa-maskable-512x512.png`,
+              src: '/pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

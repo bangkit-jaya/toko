@@ -82,40 +82,6 @@ export function getUnitOptionsWithCustom(
 }
 
 const memoryStorage = new Map<string, string>();
-const FREE_TRIAL_STARTED_AT_KEY = "warungku-free-trial-started-at";
-const FREE_TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
-
-export function getOrStartFreeTrialStartedAt(now = Date.now()): number {
-  if (typeof window === "undefined") return now;
-
-  let saved: string | null = null;
-  try {
-    saved = window.localStorage.getItem(FREE_TRIAL_STARTED_AT_KEY);
-  } catch (error) {
-    console.error("Tidak dapat membaca tanggal mulai masa gratis dari browser.", error);
-  }
-
-  saved ??= memoryStorage.get(FREE_TRIAL_STARTED_AT_KEY) ?? null;
-  if (saved === null) {
-    saved = String(now);
-    memoryStorage.set(FREE_TRIAL_STARTED_AT_KEY, saved);
-    try {
-      window.localStorage.setItem(FREE_TRIAL_STARTED_AT_KEY, saved);
-    } catch (error) {
-      console.error("Tidak dapat menyimpan tanggal mulai masa gratis di browser.", error);
-    }
-  }
-
-  const startedAt = Number(saved);
-  if (!Number.isSafeInteger(startedAt) || startedAt < 0) {
-    throw new Error("Tanggal mulai masa gratis tersimpan tidak valid.");
-  }
-  return startedAt;
-}
-
-export function isFreeTrialExpired(startedAt: number, now = Date.now()): boolean {
-  return now - startedAt >= FREE_TRIAL_DURATION_MS;
-}
 
 export function isOfflinePrototypeMode(): boolean {
   if (typeof window === "undefined") return false;

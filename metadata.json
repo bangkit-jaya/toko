@@ -1,11 +1,6 @@
 {
-  "name": "Bangkit Jaya ",
+  "name": "Bangkit Jaya — Catatan Warung",
   "description": "Aplikasi catatan warung PD Bangkit Jaya untuk mengelola katalog, transaksi pemasukan dan pengeluaran, bon pelanggan, riwayat, dan laporan PDF.",
-  "requestFramePermissions": [
-    "camera",
-    "microphone"
-  ],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

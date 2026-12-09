@@ -1,0 +1,121 @@
+[debug] [2026-12-09T05:14:24.616Z] ----------------------------------------------------------------------
+[debug] [2026-12-09T05:14:24.627Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2026-12-09T05:14:24.628Z] CLI Version:   15.37.0
+[debug] [2026-12-09T05:14:24.629Z] Platform:      win32
+[debug] [2026-12-09T05:14:24.629Z] Node Version:  v26.14.0
+[debug] [2026-12-09T05:14:24.630Z] Detected Agent: unknown
+[debug] [2026-12-09T05:14:24.631Z] Time:          Wed Dec 09 2026 12:14:24 GMT+0700 (Western Indonesia Time)
+[debug] [2026-12-09T05:14:24.631Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-09T05:14:24.719Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  D:\belajar html\bangkit-jaya-warung
+
+[debug] [2026-12-09T05:15:00.833Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-12-09T05:15:00.834Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2026-12-09T05:23:35.234Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-09T05:23:35.250Z] > authorizing via signed-in user (katcipdevelop@gmail.com)
+[debug] [2026-12-09T05:23:35.310Z] Checked if tokens are valid: false, expires at: 1796474264940
+[debug] [2026-12-09T05:23:35.312Z] Checked if tokens are valid: false, expires at: 1796474264940
+[debug] [2026-12-09T05:23:35.319Z] > refreshing access token with scopes: []
+[debug] [2026-12-09T05:23:35.368Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-09T05:23:35.370Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-09T05:23:35.744Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-12-09T05:23:35.744Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-09T05:23:35.795Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=100
+[debug] [2026-12-09T05:23:36.668Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2026-12-09T05:23:36.669Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[info] 
+=== Hosting Setup
+[debug] [2026-12-09T05:32:03.069Z] Error: Cannot find module 'vite'
+Require stack:
+- C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\frameworks\utils.js
+- C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\frameworks\index.js
+- C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\init\features\hosting\index.js
+- C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\init\features\index.js
+- C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\init\index.js
+- C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\commands\init.js
+- C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\commands\index.js
+- C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\index.js
+- C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\cli.js
+- C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+    at require.resolve (node:internal/modules/helpers:350:31)
+    at relativeRequire (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\frameworks\utils.js:259:34)
+    at getConfig (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\frameworks\vite\index.js:112:65)
+    at discover (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\frameworks\vite\index.js:65:68)
+    at async C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\frameworks\vite\index.js:44:55
+    at async discover (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\frameworks\index.js:50:32)
+    at async Object.askQuestions (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\init\features\hosting\index.js:23:33)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-12-09T06:01:56.198Z] ----------------------------------------------------------------------
+[debug] [2026-12-09T06:01:56.210Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2026-12-09T06:01:56.211Z] CLI Version:   15.37.0
+[debug] [2026-12-09T06:01:56.212Z] Platform:      win32
+[debug] [2026-12-09T06:01:56.212Z] Node Version:  v26.14.0
+[debug] [2026-12-09T06:01:56.213Z] Detected Agent: unknown
+[debug] [2026-12-09T06:01:56.213Z] Time:          Wed Dec 09 2026 13:01:56 GMT+0700 (Western Indonesia Time)
+[debug] [2026-12-09T06:01:56.214Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  D:\belajar html\bangkit-jaya-warung
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2026-12-09T06:03:10.066Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-09T06:03:10.072Z] > authorizing via signed-in user (katcipdevelop@gmail.com)
+[debug] [2026-12-09T06:03:10.184Z] Checked if tokens are valid: true, expires at: 1796797414745
+[debug] [2026-12-09T06:03:10.185Z] Checked if tokens are valid: true, expires at: 1796797414745
+[debug] [2026-12-09T06:03:10.195Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/gen-lang-client-0578598519 [none]
+[debug] [2026-12-09T06:03:11.961Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/gen-lang-client-0578598519 200
+[debug] [2026-12-09T06:03:11.962Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/gen-lang-client-0578598519 {"projectId":"gen-lang-client-0578598519","projectNumber":"137939450946","displayName":"bangkit-jaya","name":"projects/gen-lang-client-0578598519","resources":{"hostingSite":"gen-lang-client-0578598519"},"state":"ACTIVE","labels":{"firebase":"enabled","firebase.ai-integrations/builder":"ai-studio"},"etag":"1_8cf5ad67-c7fb-4f0d-8135-55a0120e0a49"}
+[info] i  Using project gen-lang-client-0578598519 (bangkit-jaya) . 
+[info] 
+=== Hosting Setup
+[debug] [2026-12-09T06:05:30.213Z] Checked if tokens are valid: true, expires at: 1796797414745
+[debug] [2026-12-09T06:05:30.214Z] Checked if tokens are valid: true, expires at: 1796797414745
+[debug] [2026-12-09T06:05:30.215Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/gen-lang-client-0578598519 [none]
+[debug] [2026-12-09T06:05:31.700Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/gen-lang-client-0578598519 200
+[debug] [2026-12-09T06:05:31.701Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/gen-lang-client-0578598519 {"projectId":"gen-lang-client-0578598519","projectNumber":"137939450946","displayName":"bangkit-jaya","name":"projects/gen-lang-client-0578598519","resources":{"hostingSite":"gen-lang-client-0578598519"},"state":"ACTIVE","labels":{"firebase":"enabled","firebase.ai-integrations/builder":"ai-studio"},"etag":"1_8cf5ad67-c7fb-4f0d-8135-55a0120e0a49"}
+[info] 
+[info] Your public directory is the folder (relative to your project directory) that
+[info] will contain Hosting assets to be uploaded with firebase deploy. If you
+[info] have a build process for your assets, use your build's output directory.
+[info] 
+[info] 
+[info] i  Detected a .git folder at D:\belajar html\bangkit-jaya-warung 
+[info] i  Authorizing with GitHub to upload your service account to a GitHub repository's secrets store. 
+[info] 
+[info] Visit this URL on this device to log in:
+[info] https://github.com/login/oauth/authorize?client_id=89cf50f02ac6aaed3484&state=209537237&redirect_uri=http%3A%2F%2Flocalhost%3A9005&scope=read%3Auser%20repo%20public_repo
+[info] 
+[info] Waiting for authentication...

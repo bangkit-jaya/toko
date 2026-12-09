@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import logoUrl from "../assets/aistudio/logo_c1b523d5.jpg";
 import type { TransactionItem, TransactionType } from "../types";
 import { downloadReceiptPdf } from "../utils/pdfReport";
 import { formatDate, formatTime, rupiah } from "../utils/warung";
@@ -77,7 +76,7 @@ export function ReceiptModal({ receipt, onClose, onShowToast }: ReceiptModalProp
               <div className="thermal-header">
                 <img
                   ref={logoRef}
-                  src={logoUrl}
+                  src="/assets/aistudio/logo_c1b523d5.jpg"
                   alt=""
                   hidden
                 />
